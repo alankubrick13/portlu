@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luana - Portfolio Designer Gráfico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            padding: 25px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            color: #ff6b9d;
+        }
+
+        .logo span {
+            color: #ff6b9d;
+        }
+
+        .container {
+            margin-left: 80px;
+            width: calc(100% - 80px);
+            padding: 50px 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 50px 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .card.pink {
+            background-color: #ffc6dc;
+            color: #fff;
+        }
+
+        .card.light-gray {
+            background-color: #e8e8e8;
+        }
+
+        .card.white {
+            background-color: #fff;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .card p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .card .author {
+            font-size: 14px;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        .card .meta {
+            font-size: 13px;
+            color: #ff6b9d;
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .card.white .meta {
+            color: #ff6b9d;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .role {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .experience-item .period {
+            font-size: 13px;
+            color: #999;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+
+            .logo {
+                font-size: 22px;
+                padding: 20px 0;
+            }
+
+            .container {
+                margin-left: 60px;
+                width: calc(100% - 60px);
+                padding: 30px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 35px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 50px;
+            }
+
+            .logo {
+                font-size: 18px;
+                padding: 18px 0;
+            }
+
+            .container {
+                margin-left: 50px;
+                width: calc(100% - 50px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="#home" class="logo">LC<span>.</span></a>
+    </div>
+
+    <div class="container" id="home">
+        <div class="grid">
+            <!-- Card: Sobre Mim -->
+            <div class="card pink">
+                <div>
+                    <h2>Sobre Mim</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <p>Chamo-me Luana, tenho vinte anos e atualmente estou no quarto semestre de publicidade e propaganda.</p>
+                    <p>Trabalho como freelancer na área de Design Gráfico há aproximadamente dois anos.</p>
+                    <div class="meta">Design / Portfolio</div>
+                </div>
+            </div>
+
+            <!-- Card: Especialização -->
+            <div class="card light-gray">
+                <div>
+                    <h2>Área de Atuação</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <p>Sou uma grande entusiasta da área de criação e geralmente atuo na área de identidade visual.</p>
+                    <div class="meta">Design Gráfico / Criação</div>
+                </div>
+            </div>
+
+            <!-- Card: Experiências - Parte 1 -->
+            <div class="card white">
+                <div>
+                    <h2>Experiências Profissionais</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <div class="experience-item">
+                        <h4>Clínica Flexa Ribeiro Odontologia</h4>
+                        <div class="role">Estagiária</div>
+                        <div class="period">fev. - mar. 2024</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Girls Up: Elza Paxeco</h4>
+                        <div class="role">Designer (freelance)</div>
+                        <div class="period">fev. - jul. 2024</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Extensio NIEJ</h4>
+                        <div class="role">Redes de Ideias e Talentos</div>
+                        <div class="period">fev. - nov. 2024</div>
+                    </div>
+                    <div class="meta">Experiência / Portfolio</div>
+                </div>
+            </div>
+
+            <!-- Card: Experiências - Parte 2 -->
+            <div class="card white">
+                <div>
+                    <h2>Mais Experiências</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <div class="experience-item">
+                        <h4>UNIKE ENTERTAINMENT</h4>
+                        <div class="role">Estagiária (freelance)</div>
+                        <div class="period">jan. 2024</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>INSTITUTO WFK DIREITOS HUMANOS</h4>
+                        <div class="role">Estagiária (contrato)</div>
+                        <div class="period">fev. 2024 - atualmente</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>STOR.M</h4>
+                        <div class="role">Comunicação</div>
+                        <div class="period">atualmente</div>
+                    </div>
+                    <div class="meta">Experiência / Portfolio</div>
+                </div>
+            </div>
+
+            <!-- Card: Experiências - Parte 3 -->
+            <div class="card pink">
+                <div>
+                    <h2>Projetos Recentes</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <div class="experience-item">
+                        <h4>RIT Rosa 2</h4>
+                        <div class="role">Estagiária</div>
+                        <div class="period">abr. - nov. 2024</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Ilhas Legais</h4>
+                        <div class="role">Coordenadora de eventos e comunicação</div>
+                        <div class="period">fev. 2024 - atualmente</div>
+                    </div>
+                    <div class="experience-item">
+                        <h4>O.MCNIQCÊ (evento)</h4>
+                        <div class="role">Estagiária / Designer</div>
+                        <div class="period">set. 2025 - atualmente</div>
+                    </div>
+                    <div class="meta">Projetos / Design</div>
+                </div>
+            </div>
+
+            <!-- Card: Formação -->
+            <div class="card light-gray">
+                <div>
+                    <h2>Formação Acadêmica</h2>
+                    <div class="author">Luana</div>
+                </div>
+                <div>
+                    <p>Cursando o 4º semestre de Publicidade e Propaganda, com foco em Design Gráfico e Identidade Visual.</p>
+                    <p>Participação ativa em projetos de extensão através do Núcleo de Inovação e Empreendedorismo Júnior.</p>
+                    <div class="meta">Educação / Portfolio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
